@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+import warnings
+
+# Suppress noisy UserWarnings from third-party libraries that are irrelevant
+# to end users (GPU CC mismatch handled by get_device(); torchvision deprecations
+# are internal to gfpgan/realesrgan and not actionable by us).
+warnings.filterwarnings("ignore", category=UserWarning, module=r"torch\.cuda")
+warnings.filterwarnings("ignore", category=UserWarning, module=r"torchvision\.models\._utils")
+
 import click
 from pathlib import Path
 from PIL import Image

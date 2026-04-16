@@ -13,17 +13,20 @@ _MODEL_URL = (
 
 def restore_faces(img: Image.Image) -> Image.Image:
     """Restore and enhance faces using GFPGAN."""
+    import torch
     from gfpgan import GFPGANer
 
-    from .utils import download_model
+    from .utils import download_model, get_device
 
     model_path = download_model(_MODEL_URL, "GFPGANv1.4.pth")
+    device = torch.device(get_device())
 
     restorer = GFPGANer(
         model_path=str(model_path),
         upscale=1,
         arch="clean",
         channel_multiplier=2,
+        device=device,
     )
 
     arr = np.array(img.convert("RGB"))
