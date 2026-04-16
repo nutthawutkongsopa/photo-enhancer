@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Model cache
+~/.cache/photo-enhancer/
+
+# GFPGAN bundled model weights (large binaries — downloaded automatically at runtime)
+gfpgan/weights/*.pth
+
+# Output images
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+!tests/**/*.jpg
+!tests/**/*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ruff
+.ruff_cache/
